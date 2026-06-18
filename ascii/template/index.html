@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <link rel="stylesheet" href="/static/ascii.css">
+     <title>My Ascii</title>
+    </head>
+    <body>
+        <div class="nav">
+            <h1>Ascii Art Generator.</h1>
+        </div>
+        <form method="post" action="/asciiart">
+            <textarea class="inputspace" name="str" rows="4" cols="50" placeholder="Input your text here...">{{.Input}}</textarea>
+            <div class="bans" >
+             
+                <label for="banner">
+                    <input type="radio" name="banner" value="standard" checked>Standard</label>
+            
+                <label for="banner">
+                    <input type="radio" name="banner" value="shadow">Shadow</label>
+                
+                <label for="banner">
+                    <input class="ban" name="banner" type="radio" value="thinkertoy">Thinkertoy</label>
+                   
+            </div>
+
+            <button class="submit">Generate</button>
+        </form>
+        <div class="result">
+             {{if .Result}}
+            <pre>{{.Result}}</pre>
+        {{end}}
+        </div>
+       
+
+    </body>
+</html>

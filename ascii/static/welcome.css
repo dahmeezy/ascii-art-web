@@ -1,0 +1,80 @@
+*{
+    box-sizing: border-box;
+    padding: 0;
+    border: 0;
+}
+body{
+    background-color: rgba(148, 14, 14, 0.402);
+    font-family: Georgia, serif;
+}
+
+.ascii{
+    color: brown;
+    
+}
+
+
+.content{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+}
+
+.heading{
+    display: flex;
+    flex-direction: column;
+    color: beige;
+    font-family:"Bitcount Grid Double", system-ui;
+    font-weight: 700;
+    font-size: 2.5rem;
+    transform: rotate(-2deg);
+    width: 50%;
+}
+
+.description{
+    color: brown;
+}
+
+.h1{
+    align-self: start;
+}
+
+.h2{
+    align-self: center;
+}
+
+.h3{
+    align-self: flex-end;
+    
+}
+
+.btn{
+    background-color: rgba(244, 60, 60, 0.402);
+    color: white;
+    text-decoration: none;
+    padding: 1rem;
+    padding-left: 6rem;
+    padding-right: 6rem;
+    align-self: center;
+    border: 2px dotted brown;
+    border-radius: 100px;
+}
+
+.btn:hover{
+    background-color: brown;
+    border:2px solid white;
+}
+
+.big{
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    width: 50%;
+    gap: 2px;
+}
+
+.your-call{
+    align-self: center;
+    font-size: 0.8rem;
+}
