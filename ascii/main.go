@@ -9,7 +9,7 @@ import (
 func main() {
 	port := os.Getenv("PORT")
 	if port == "" {
-		port = "2105"
+		port = "8080"
 	}
 
 	// help the main.go see css too

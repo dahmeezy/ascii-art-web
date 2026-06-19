@@ -10,15 +10,23 @@ body{
 
 .ascii{
     color: brown;
-    
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    height: 100%;
 }
 
+pre{
+    font-size: 15px;
+}
 
 .content{
+    width: 100%;
     display: flex;
     flex-direction: column;
-    align-items: flex-end;
-    gap: 5px;
+    justify-content: start;
+    align-items: flex-start;
+  
 }
 
 .heading{
@@ -29,7 +37,7 @@ body{
     font-weight: 700;
     font-size: 2.5rem;
     transform: rotate(-2deg);
-    width: 50%;
+    width: 100%;
 }
 
 .description{
@@ -77,4 +85,21 @@ body{
 .your-call{
     align-self: center;
     font-size: 0.8rem;
+}
+
+
+
+
+
+@media screen  and (max-width:1200px){
+    .ascii{
+    display: flex;
+    flex-direction: column;
+   
+}
+
+pre{
+    display: none;
+}
+
 }

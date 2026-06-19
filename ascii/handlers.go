@@ -3,6 +3,7 @@ package main
 import (
 	"html/template"
 	"net/http"
+	"os"
 	"strings"
 )
 
@@ -22,14 +23,14 @@ func homeHandler(w http.ResponseWriter, r *http.Request) {
 	tmpl.Execute(w, nil)
 }
 
-func makeAsciiHandler(w http.ResponseWriter, r *http.Request){
+func makeAsciiHandler(w http.ResponseWriter, r *http.Request) {
 	tmpl, err := template.ParseFiles("template/index.html")
 	if err != nil {
 		http.Error(w, "500 - internal Template server error", http.StatusInternalServerError)
 		return
 	}
-	// load template 
-	tmpl.Execute(w,Data{})
+	// load template
+	tmpl.Execute(w, Data{})
 }
 
 func asciiHandler(w http.ResponseWriter, r *http.Request) {
@@ -44,7 +45,6 @@ func asciiHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	// store values passed
-	// r.ParseForm()
 	input := r.FormValue("str")
 	banner := r.FormValue("banner")
 
@@ -56,6 +56,13 @@ func asciiHandler(w http.ResponseWriter, r *http.Request) {
 	// check if correct banner is selected MVP
 	if banner != "standard" && banner != "shadow" && banner != "thinkertoy" {
 		http.Error(w, "400 Wrong Banner - Bad Request", http.StatusBadRequest)
+		return
+	}
+
+	// check if banner exists
+	_, e := os.Stat(banner)
+	if e != nil {
+		http.Error(w, "404 - Banner File Not Found", http.StatusNotFound)
 		return
 	}
 
