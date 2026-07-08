@@ -11,6 +11,7 @@ type Data struct {
 	Input  string
 	Banner string
 	Result string
+	Error string
 }
 
 func homeHandler(w http.ResponseWriter, r *http.Request) {
@@ -26,12 +27,13 @@ func homeHandler(w http.ResponseWriter, r *http.Request) {
 func makeAsciiHandler(w http.ResponseWriter, r *http.Request) {
 	tmpl, err := template.ParseFiles("template/index.html")
 	if err != nil {
-		http.Error(w, "500 - internal Template server error", http.StatusInternalServerError)
+		http.Error(w, "500 - Internal Template server error", http.StatusInternalServerError)
 		return
 	}
 	// load template
 	tmpl.Execute(w, Data{})
 }
+
 
 func asciiHandler(w http.ResponseWriter, r *http.Request) {
 	// check if the correct method is used
@@ -51,6 +53,7 @@ func asciiHandler(w http.ResponseWriter, r *http.Request) {
 	// check for empty input
 	if input == "" {
 		http.Error(w, "400 Empty String - Bad Request", http.StatusBadRequest)
+		
 		return
 	}
 	// check if correct banner is selected MVP
@@ -60,13 +63,14 @@ func asciiHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	// check if banner exists
-	_, e := os.Stat(banner)
+	_, e := os.Stat("banners/" + banner + ".txt")
 	if e != nil {
 		http.Error(w, "404 - Banner File Not Found", http.StatusNotFound)
 		return
 	}
 
 	// get the ascii values of chars passed and check if its something our banners can displAY
+	
 	input = strings.ReplaceAll(input, "\r\n", "\n")
 	input = strings.ReplaceAll(input, "\r", "\n")
 	in := []byte(input)
@@ -75,6 +79,7 @@ func asciiHandler(w http.ResponseWriter, r *http.Request) {
 			http.Error(w, "400 - Bad Request", http.StatusBadRequest)
 			return
 		}
+
 	}
 	// Call ascii func and store
 	result := Ascii(input, banner)
@@ -83,3 +88,4 @@ func asciiHandler(w http.ResponseWriter, r *http.Request) {
 	tmpl.Execute(w, Data{Result: result, Input: input, Banner: banner})
 
 }
+

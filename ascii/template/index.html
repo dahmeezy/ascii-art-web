@@ -9,7 +9,7 @@
             <h1>Ascii Art Generator.</h1>
         </div>
         <form method="post" action="/asciiart">
-            <textarea class="inputspace" name="str" rows="4" cols="50" placeholder="Input your text here...">{{.Input}}</textarea>
+            <textarea class="inputspace" name="str" rows="4" cols="50" placeholder="Input your text here..." required>{{.Input}}</textarea>
             <div class="bans" >
              
                 <label for="banner">
@@ -26,11 +26,12 @@
             <button class="submit">Generate</button>
         </form>
         <div class="result">
-             {{if .Result}}
-            <pre>{{.Result}}</pre>
-        {{end}}
-        </div>
-       
+    {{if .Error}}
+        <p class="error">{{.Error}}</p>
+    {{else if .Result}}
+        <pre>{{.Result}}</pre>
+    {{end}}
+</div>
 
     </body>
 </html>

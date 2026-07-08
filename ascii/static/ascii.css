@@ -60,7 +60,19 @@ form{
 .result{
     display: flex;
     justify-content: center;
-    padding: 20px;
+    margin-top: 20px;
+}
+
+pre{
+    padding:20px 40px;
+    border: 1px dashed brown ;
+    max-height:500px;
+    border-radius: 10px;
+    overflow: auto;
+    &::-webkit-scrollbar {
+        display: none;
+    }
+
 }
 
 
